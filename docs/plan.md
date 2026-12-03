@@ -8,17 +8,20 @@ its stage and its outcome. The state file holds the rest.
 
 ## Waiting on the owner
 
-Nothing.
+Open decisions:
+
+- D001 on Custom-type checker extension point (P1-N016): This was a throwaway trial task opened and immediately blocked to prove methodology-tools reaches the pilot instance (P4-N047). Lift this hold? Default: Lift the hold; no real work is pending on this node.
 
 ## Ready, starting automatically when the loop runs
 
+- Custom-type checker extension point (P1-N016) [identified]
 - Workflow declaration parser (P1-N018) [identified]
 - Links inside verbatim quotations of foreign text (P1-N020) [identified]
 - Deviation parser splits a fielded entry into several entries (P1-N021) [identified]
 
 ## In flight
 
-- Custom-type checker extension point (P1-N016) [identified] — T001
+None.
 
 ## In progress, children carry the work
 
@@ -173,7 +176,7 @@ Note: Completed
 
 ### Custom-type checker extension point (P1-N016)
 
-Stage: identified, in flight.
+Stage: identified, ready, starts automatically.
 
 proposals/custom-type-checker-extension.md: project-orchestrator asks that mtool audit form discover, run, and fold in a checker a defining project declares alongside its Article-7 custom type, so citation-defined types get the same mechanical checking as standard ones.
 

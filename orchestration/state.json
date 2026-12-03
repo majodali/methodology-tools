@@ -407,7 +407,7 @@
       "id": "T001",
       "node": "P1-N016",
       "step": "plan",
-      "status": "open",
+      "status": "blocked",
       "role": "planner",
       "model": null,
       "session": "pilot-trial-helper-T577",
@@ -416,14 +416,27 @@
         "out": null
       },
       "opened": "2026-12-03T10:20:42Z",
-      "closed": null,
+      "closed": "2026-12-03T10:20:57Z",
       "base": "f5be8821ab4bff5b2d743a2137fa9ebabbf79bc6",
       "ref": null,
       "pr": null,
-      "summary": "Pilot trial for project-orchestrator P4-N047/T577: throwaway task, no real work.",
+      "summary": "Pilot trial for project-orchestrator P4-N047/T577 (methodology-tools is not yet onboarded to the task loop; adoption is P2-N006). No real work done; this task only proves the loop reaches methodology-tools.",
       "notes": null,
       "taken": "assistant"
     }
   ],
-  "decisions": []
+  "decisions": [
+    {
+      "id": "D001",
+      "node": "P1-N016",
+      "question": "This was a throwaway trial task opened and immediately blocked to prove methodology-tools reaches the pilot instance (P4-N047). Lift this hold?",
+      "options": [],
+      "default": "Lift the hold; no real work is pending on this node.",
+      "chosen": null,
+      "decided": null,
+      "rationale": "Asked by T001 at close.",
+      "standing": false,
+      "source": null
+    }
+  ]
 }
