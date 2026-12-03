@@ -23,12 +23,19 @@ definitions and omission defaults: the
 - **K-003 (the Backlog is the single source of progress truth)** —
   recorded 2026-11-18, when majodali/project-orchestrator's node
   P4-N045 imported this project's hand-written Backlog into
-  `orchestration/state.json` with `plan-state import`. The progress
-  truth is now the state file; the hand-written Backlog, frozen at
-  the import, is archived at
-  [docs/archive/backlog.md](archive/backlog.md), and
-  [docs/backlog.md](backlog.md) is a rendering of the state file,
-  written by the orchestration service.
+  `orchestration/state.json` with `plan-state import`. Amended
+  2026-12-03 (majodali/project-orchestrator's node P2-N181) for an
+  orchestrated project: this project's work is taken through the
+  orchestration service's task loop, so its state file,
+  `orchestration/state.json`, is the progress truth, and
+  [docs/backlog.md](backlog.md) is a rendering of it, written by the
+  orchestration service and never by hand. The hand-written Backlog,
+  frozen at the import, is archived at
+  [docs/archive/backlog.md](archive/backlog.md). The service is the
+  only writer of the state file, the journal under
+  `orchestration/journal/`, and the three renderings
+  [docs/plan-register.md](plan-register.md),
+  [docs/plan.md](plan.md) and [docs/backlog.md](backlog.md).
 
 ## Custom definitions
 
