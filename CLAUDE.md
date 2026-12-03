@@ -37,3 +37,32 @@ aphorism, suspense. Name every identifier you cite.
 Authority: majodali/methodology W-008 (reports map their
 deliverables), the P- rules, and its style guide. This block is a
 cache — amend it upstream, never here.
+
+## How work is taken here — the task loop
+
+This project's plan is `orchestration/state.json`, the state file,
+and it is the progress truth (the K-003 deviation,
+docs/classification.md). The orchestration service
+(majodali/project-orchestrator-service, enlisted in `.mcp.json`) is
+its only writer. Work on a plan node goes through the service's task
+loop: `task_next`, `task_open`, `task_close`. The one page on it is
+[how we work](https://github.com/majodali/project-orchestrator/blob/main/docs/process/how-we-work.md)
+in majodali/project-orchestrator, which coordinates this project.
+
+- Claim with `task_open` before any write. The service refuses a
+  change to a node or a decision that is not under an open task.
+- Work on a branch and open a pull request. Never merge it: the
+  service merges a task's pull request when the result is accepted.
+- These files are the service's alone. Never edit them, by hand or
+  in a pull request:
+  - `orchestration/state.json`
+  - the journal, `orchestration/journal/YYYY-MM.jsonl`, and
+    `orchestration/journal.jsonl` as the frozen record
+  - `docs/plan-register.md`, `docs/plan.md` and `docs/backlog.md`,
+    which are renderings of the state file
+- There is no git-only fallback. When the service cannot be reached,
+  stop and tell the person. Never edit the state file by hand.
+
+`npm ci` then `npm run check` runs `plan-state check` over the state
+file. `npm run render` rewrites the three renderings from it, to see
+what the service would write; never commit its result.

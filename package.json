@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@types/node": "^22",
-    "project-orchestrator-service": "github:majodali/project-orchestrator-service#24639d8296e3dd44826e5d5119b8c1cb3cea4150",
+    "project-orchestrator-service": "github:majodali/project-orchestrator-service#659edbce087ed633199f7ec6200ff68e4757ac67",
     "tsx": "^4",
     "typescript": "^5"
   }
