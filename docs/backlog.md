@@ -31,7 +31,7 @@ Each row has four fields, in this order: what, when, status, pointer.
 
 ## Upcoming
 
-- [ ] **Custom-type checker extension point** (P1-N016) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
+- [ ] **Custom-type checker extension point** (P1-N016) — When: not dated. Status: identified, in flight. Pointer: `orchestration/state.json`.
 - [ ] **Workflow declaration parser** (P1-N018) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **Links inside verbatim quotations of foreign text** (P1-N020) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
 - [ ] **Deviation parser splits a fielded entry into several entries** (P1-N021) — When: not dated. Status: identified, ready, starts automatically. Pointer: `orchestration/state.json`.
