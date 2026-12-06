@@ -1,0 +1,46 @@
+name: Checks
+
+# The first check this repository runs on a pull request (P2-N183,
+# docs/specs/p2-n006-pilot-adoption.md in majodali/project-orchestrator,
+# C4): a pull request must not change the files the orchestration
+# service owns, and the state file must pass `plan-state check`.
+# Whether this is a *required* check is the owner's setting on the
+# branch, not something this file sets.
+
+"on":
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Service-owned files, state check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          # Two commits, so the step below can compare a pull
+          # request's merge commit with its first parent, the base.
+          fetch-depth: 2
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          # The vendored guard's preflight (plugin/scripts/lib/
+          # node-preflight.ts) requires >=22.18.0 on the 22.x line.
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      # On a pull request the checkout is the merge of the branch into
+      # its base, so the difference to the first parent is what the
+      # pull request itself changes; main's later commits are not
+      # counted. The guard is the vendored copy of the one in
+      # majodali/project-orchestrator (RU-012), reading the service's
+      # own allowlist at this repository's pin (package.json).
+      - name: Service-owned files untouched
+        run: |
+          git diff --name-only HEAD^1 HEAD | node plugin/scripts/check_service_owned_files.ts
+      - name: State check
+        run: npm run check
